@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Barber Dashboard | Modern Cutz</title>
+  <link rel="icon" href="FB_IMG_1690790259350.jpg">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+  <div id="site-header"></div>
+  <section class="page-hero" style="padding-bottom:26px"><div class="wrap"><span class="eyebrow">Barbers only</span><h1>Barber <span>dashboard</span></h1></div></section>
+
+  <main class="narrow" style="max-width:760px">
+    <section id="login" class="card">
+      <form id="loginForm" class="form">
+        <input id="lEmail" type="email" class="field hidden" placeholder="Barber email" autocomplete="username">
+        <input id="lPass" type="password" class="field" autocomplete="current-password">
+        <p id="lMsg" class="err hidden"></p>
+        <button class="btn block" type="submit">Log in</button>
+      </form>
+    </section>
+
+    <section id="dash" class="hidden">
+      <p id="modeNote" class="notice hidden" style="margin-bottom:14px">Bookings made in this browser show here. Bookings from other phones arrive by WhatsApp and email.</p>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <div class="tabs" id="tabs"></div>
+        <button id="logout" class="muted" style="text-decoration:underline;font-size:.9rem">Log out</button>
+      </div>
+      <div class="dstats" id="stats"></div>
+      <div class="toolbar">
+        <input id="search" class="field" placeholder="Search by name, phone or booking code">
+        <button id="csv" class="mini" type="button">Download list</button>
+        <button id="demoAdd" class="mini hidden" type="button">Add sample bookings</button>
+      </div>
+      <div id="list" style="margin-top:6px"></div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+  <script>
+    let tab = "today", rows = [], timer = null;
+    const cloud = DB.mode === "cloud";
+    document.addEventListener("DOMContentLoaded", () => {
+      $("#lPass").placeholder = cloud ? "Password" : "Barber PIN";
+      if (cloud) { $("#lEmail").classList.remove("hidden"); DB.onAuth(u => u ? openDash() : showLogin()); }
+      else if (sessionStorage.getItem("mc_barber") === "1") openDash();
+      $("#loginForm").addEventListener("submit", onLogin);
+      $("#logout").addEventListener("click", () => { sessionStorage.removeItem("mc_barber"); clearInterval(timer); cloud ? DB.signOut() : showLogin(); });
+      $("#search").addEventListener("input", render);
+      $("#csv").addEventListener("click", exportCsv);
+      $("#demoAdd").addEventListener("click", addSamples);
+      addEventListener("storage", e => { if (e.key === "mc_bookings") load(); });   // updates live when a booking is made in another tab
+    });
+    async function onLogin(e) {
+      e.preventDefault(); const m = $("#lMsg"); m.classList.add("hidden");
+      try {
+        if (cloud) await DB.signIn($("#lEmail").value.trim(), $("#lPass").value);
+        else if ($("#lPass").value === CONFIG.barberPin) { sessionStorage.setItem("mc_barber", "1"); openDash(); }
+        else throw new Error("bad pin");
+      } catch (err) { m.textContent = "Wrong login. Try again."; m.classList.remove("hidden"); }
+    }
+    function showLogin() { $("#login").classList.remove("hidden"); $("#dash").classList.add("hidden"); }
+    function openDash() {
+      $("#login").classList.add("hidden"); $("#dash").classList.remove("hidden");
+      if (!cloud) { $("#modeNote").classList.remove("hidden"); $("#demoAdd").classList.remove("hidden"); }
+      load(); clearInterval(timer); timer = setInterval(load, 15000);
+    }
+    async function load() {
+      const from = new Date(); from.setDate(from.getDate() - 30);
+      try { rows = await DB.list(ymd(from)); } catch (e) { $("#list").innerHTML = '<p class="err">Could not load bookings.</p>'; return; }
+      render();
+    }
+    function render() {
+      const today = ymd(new Date()), q = $("#search").value.trim().toLowerCase();
+      const act = rows.filter(b => b.status === "booked");
+      $("#tabs").innerHTML = [["today","Today"],["upcoming","Upcoming"],["all","All"]].map(([k, n]) => `<button data-k="${k}" class="tab ${tab === k ? "on" : ""}">${n}</button>`).join("");
+      $$("#tabs button").forEach(b => b.onclick = () => { tab = b.dataset.k; render(); });
+      $("#stats").innerHTML = [["Today", act.filter(b => b.date === today).length], ["Upcoming", act.filter(b => b.date > today).length], ["Done", rows.filter(b => b.status === "done").length]]
+        .map(([n, v]) => `<div><b>${v}</b><span>${n}</span></div>`).join("");
+      let shown = rows.filter(b => tab === "today" ? b.date === today : tab === "upcoming" ? b.date > today : true);
+      if (q) shown = rows.filter(b => [b.name, b.phone, b.code, b.service].join(" ").toLowerCase().includes(q));
+      if (!shown.length) { $("#list").innerHTML = '<p class="muted card" style="text-align:center;margin-top:12px">No bookings here yet.</p>'; return; }
+      let last = "";
+      $("#list").innerHTML = shown.map(b => {
+        const head = b.date !== last ? `<p class="dh">${prettyDate(b.date)}${b.date === today ? " · today" : ""}</p>` : ""; last = b.date;
+        return head + `<div class="bk ${b.status === "cancelled" ? "cx" : ""}">
+          <div class="bk-top"><div><div class="time">${esc(b.time)}</div><p style="font-weight:600;margin-top:6px">${esc(b.name)}</p>
+            <p class="muted" style="font-size:.88rem">${esc(b.service)} · R${b.price} · ${esc(barberName(b.barber))}</p></div>
+            <span class="st ${esc(b.status)}">${esc(b.status)}</span></div>
+          ${b.notes ? `<p class="note">“${esc(b.notes)}”</p>` : ""}
+          <p class="muted" style="font-size:.78rem;margin-top:8px">Code ${esc(b.code)} · ${esc(b.email)}</p>
+          <div class="bk-acts">
+            <a class="mini" href="tel:${digits(b.phone)}">Call</a>
+            <a class="mini" target="_blank" rel="noopener" href="${waLink("Hi " + b.name + ", this is Modern Cutz about your " + b.service + " on " + prettyDate(b.date) + " at " + b.time + ".", waNum(b.phone))}">WhatsApp client</a>
+            ${b.status === "booked" ? `<button class="mini" data-a="done" data-c="${esc(b.code)}">Mark done</button><button class="mini del" data-a="cancel" data-c="${esc(b.code)}">Cancel</button>` : ""}
+          </div></div>`;
+      }).join("");
+      $$("#list button[data-a]").forEach(btn => btn.onclick = () => act2(btn.dataset.c, btn.dataset.a));
+    }
+    const waNum = p => { const d = digits(p); return d.startsWith("0") ? "27" + d.slice(1) : d; };
+    async function act2(code, a) {
+      if (a === "cancel" && !confirm("Cancel this booking? That time becomes free.")) return;
+      const b = await DB.update(code, { status: a === "done" ? "done" : "cancelled" });
+      if (a === "cancel") { sendMail(b, "cancelled"); if (confirm("Tell the client on WhatsApp?")) window.open(waLink("Hi " + b.name + ", sorry, your " + b.service + " booking on " + prettyDate(b.date) + " at " + b.time + " was cancelled. Please book another time.", waNum(b.phone)), "_blank"); }
+      load();
+    }
+    function exportCsv() {
+      const head = ["Date","Time","Name","Phone","Email","Service","Price","Barber","Status","Code","Notes"];
+      const q = v => '"' + String(v ?? "").replace(/"/g, '""') + '"';
+      const csv = [head.join(","), ...rows.map(b => [b.date, b.time, b.name, b.phone, b.email, b.service, b.price, barberName(b.barber), b.status, b.code, b.notes].map(q).join(","))].join("\n");
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = "moderncutz-bookings.csv"; a.click();
+    }
+    async function addSamples() {   // demo helper for presentations: clearly labelled sample clients
+      const today = ymd(new Date()), svc = CONFIG.services;
+      const list = [["Sample Client A", "10:00", 0], ["Sample Client B", "11:30", 0], ["Sample Client C", "09:30", 1]];
+      for (const [name, time, add] of list) {
+        const d = new Date(); d.setDate(d.getDate() + add); const date = ymd(d), s = svc[0];
+        if (!dayHours(date)) continue;
+        await DB.create({ code: newCode(), service: s.name, serviceId: s.id, price: s.price, duration: s.duration, barber: CONFIG.barbers[0].id, date, time, name, phone: "0790000000", email: "sample@example.com", notes: "Sample booking", status: "booked", createdAt: Date.now() });
+      }
+      load();
+    }
+  </script>
+</body>
+</html>

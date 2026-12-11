@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0a0a">
+  <title>About Us | Modern Cutz Barber</title>
+  <link rel="icon" href="FB_IMG_1690790259350.jpg">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">About Us</span>
+      <h1>From a backyard room to <span>your barbershop</span></h1>
+      <p>Modern Cutz is a barbershop in Boksburg, started by Merlin Swarts to change the situation at home.</p>
+    </div>
+  </section>
+
+  <main>
+    <section class="pad-sm">
+      <div class="wrap">
+        <div class="grid facts reveal">
+          <div class="fact"><b id="fEst">2017</b><span>established</span></div>
+          <div class="fact"><b>Boksburg</b><span>Reiger Park</span></div>
+          <div class="fact"><b>Merlin</b><span>owner</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <div class="sec-head center reveal"><span class="eyebrow">Our story</span><h2>How it <span>started</span></h2></div>
+        <div class="tl">
+          <div class="tl-item reveal"><small>The beginning</small><h3>Boogie Cutz</h3><p>It started in a backyard room. Two friends wanted to change the situation at home, so they began cutting hair.</p></div>
+          <div class="tl-item reveal"><small>3 years later</small><h3>One friend moves on</h3><p>After three years of a successful business, one of the friends decided to go his own way.</p></div>
+          <div class="tl-item reveal"><small>2017</small><h3>Modern Cutz is born</h3><p>He established Modern Cutz as a solo owner and employed a few members of the community.</p></div>
+          <div class="tl-item reveal"><small>Today</small><h3>Still growing</h3><p>The business has been successful until today, and it is now going digital with online booking.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="sec-head center reveal"><span class="eyebrow">What we do</span><h2>Cuts, beards <span>and more</span></h2><p>We specialise in different types of haircuts, and we also sell our own products.</p></div>
+        <div class="pills reveal"><span>Haircuts</span><span>Beard</span><span>Shaving</span><span>Trimming</span><span>Grooming supplies</span><span>Hair care products</span><span>Accessories</span></div>
+        <div class="center-btn reveal" style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px"><a href="Bookings.html" class="btn">Book a Cut</a><a href="Products.html" class="btn ghost">See Products</a></div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <div class="grid mv reveal">
+          <div class="mvbox"><span class="ic"><svg class="i"><use href="#i-target"/></svg></span><h3>Our Mission</h3>
+            <p>To enhance the inner beauty and confidence in our clients by using state-of-the-art practices and superior quality products. Our mission is to provide one of a kind service and promote confidence and self-worth.</p></div>
+          <div class="mvbox"><span class="ic"><svg class="i"><use href="#i-eye"/></svg></span><h3>Our Vision</h3>
+            <p>Our goal is that every client receives an outstanding service from the time they walk in, to the time they walk out.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="sec-head center reveal"><span class="eyebrow">What's next</span><h2>Where we are <span>heading</span></h2><p>We are looking to upgrade the business.</p></div>
+        <div class="grid plans reveal">
+          <div class="plan"><span class="tag">Planned</span><h3>Women's hair salon</h3><p>Cutting and washing hair for women.</p></div>
+          <div class="plan"><span class="tag">Planned</span><h3>Nail therapy</h3><p>Nail therapy added to our services.</p></div>
+          <div class="plan"><span class="tag">Planned</span><h3>Pre-owned stores</h3><p>Profitable group pre-owned stores, once we are established with the public.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top:10px">
+      <div class="wrap"><div class="cta reveal"><h2>Come and see us in Reiger Park</h2><p>Book your cut online in a minute.</p><a href="Bookings.html" class="btn">Book a Cut</a></div></div>
+    </section>
+  </main>
+
+  <div id="site-footer" data-fab="1"></div>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      $("#fEst").textContent = CONFIG.shop.est;
+      const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 }) : null;
+      $$(".reveal").forEach(el => io ? io.observe(el) : el.classList.add("in"));
+    });
+  </script>
+</body>
+</html>

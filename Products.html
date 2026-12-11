@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0a0a">
+  <title>Products | Modern Cutz Barber</title>
+  <link rel="icon" href="FB_IMG_1690790259350.jpg">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">Products &amp; styles</span>
+      <h1>Grooming <span>essentials</span></h1>
+      <p>Our own grooming supplies, hair care products and accessories, plus the styles we cut.</p>
+    </div>
+  </section>
+
+  <main>
+    <section class="pad-sm">
+      <div class="wrap">
+        <div class="sec-head reveal"><span class="eyebrow">Shop</span><h2>Our <span>products</span></h2><p>Tap "Ask about it" to message us on WhatsApp about a product.</p></div>
+        <div class="grid pgrid reveal" id="products"></div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <div class="sec-head center reveal"><span class="eyebrow">Styles</span><h2>Pick your <span>look</span></h2><p>Tap a style to see it bigger, then book it.</p></div>
+        <div class="grid sgrid reveal" id="styles"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap"><div class="cta reveal"><h2>Found your style?</h2><p>Book your cut online in a minute.</p><a href="Bookings.html" class="btn">Book a Cut</a></div></div>
+    </section>
+  </main>
+
+  <div id="site-footer" data-fab="1"></div>
+  <div class="lightbox" id="lightbox"><button aria-label="Close">✕</button><img alt="Style"><div style="position:absolute;bottom:24px;left:0;right:0;text-align:center"><a id="lbBook" class="btn sm">Book this style</a></div></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const miss = "this.closest('.pcard,.scard').classList.add('noimg')";
+      $("#products").innerHTML = CONFIG.products.map(p => `
+        <div class="pcard"><div class="pimg"><img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy" onerror="${miss}"><svg class="i"><use href="#i-box"/></svg></div>
+        <div class="pbody"><h3>${esc(p.name)}</h3><a class="mini" target="_blank" rel="noopener" href="${waLink("Hi Modern Cutz, I'm interested in: " + p.name)}">Ask about it</a></div></div>`).join("");
+      $("#styles").innerHTML = CONFIG.styles.map((s, i) => `
+        <button type="button" class="scard" data-i="${i}"><img src="${esc(s.img)}" alt="${esc(s.name)}" loading="lazy" onerror="${miss}"><span>${esc(s.name)}<em>Tap to view</em></span></button>`).join("");
+      const lb = $("#lightbox"), lbImg = $("img", lb);
+      $("#styles").addEventListener("click", e => {
+        const b = e.target.closest(".scard"); if (!b) return;
+        const s = CONFIG.styles[+b.dataset.i]; lbImg.src = s.img; lbImg.alt = s.name;
+        $("#lbBook").href = "Bookings.html" + (svcById(s.svc) ? "?service=" + s.svc : ""); lb.classList.add("open");
+      });
+      lb.addEventListener("click", e => { if (!e.target.closest("#lbBook")) lb.classList.remove("open"); });
+      document.addEventListener("keydown", e => { if (e.key === "Escape") lb.classList.remove("open"); });
+      const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 }) : null;
+      $$(".reveal").forEach(el => io ? io.observe(el) : el.classList.add("in"));
+    });
+  </script>
+</body>
+</html>

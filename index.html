@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta name="description" content="Modern Cutz Barber. Book your haircut online, pick your barber and time. No login needed.">
+  <meta property="og:title" content="Modern Cutz Barber | Book Online">
+  <meta property="og:description" content="Fresh cuts. Zero waiting. Book your barber from your phone.">
+  <title>Modern Cutz Barber | Book Online</title>
+  <link rel="icon" href="FB_IMG_1690790259350.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+
+<!-- icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></symbol>
+  <symbol id="i-call" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></symbol>
+</svg>
+
+<div class="progress" id="prog"></div>
+<div class="announce"><svg class="i"><use href="#i-scissors"/></svg> Book online in a minute. No login needed. <a href="Bookings.html">Book now</a></div>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="wrap nav-in">
+    <a href="index.html" class="brand"><img src="FB_IMG_1690790259350.jpg" alt="Modern Cutz logo"><span>Modern Cutz</span></a>
+    <nav id="menu" class="menu" aria-label="Main">
+      <a href="index.html" class="active">Home</a>
+      <a href="About Us.html">About Us</a>
+      <a href="Contact Us.html">Contact Us</a>
+      <a href="Products.html">Products</a>
+      <a href="Bookings.html">Bookings</a>
+    </nav>
+    <a href="Bookings.html" class="btn sm nav-cta">Book a Cut</a>
+    <button id="burger" class="burger" aria-label="Menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="pill"><i class="dot" id="openDot"></i><span id="openNow">Checking hours...</span></span>
+        <h1>Fresh cuts.<br><span>Zero waiting.</span></h1>
+        <p class="lead">Pick your barber, pick your time and lock in your spot from your phone. No login, no queue, no writing your name in a book.</p>
+        <div class="hero-btns">
+          <a href="Bookings.html" class="btn">Book a Cut <svg class="i"><use href="#i-arrow"/></svg></a>
+          <a href="#menu-board" class="btn ghost">See Prices</a>
+        </div>
+        <div class="hero-stats">
+          <div><b id="stServices">0</b><span>services</span></div>
+          <div><b id="stBarbers">0</b><span>barbers</span></div>
+          <div><b id="stDays">0</b><span>days a week</span></div>
+        </div>
+      </div>
+
+      <form class="qb" id="qb">
+        <div class="qb-head"><span class="eyebrow">Quick book</span><h2>Book in 30 seconds</h2></div>
+        <p class="next" id="nextFree"><svg class="i"><use href="#i-clock"/></svg><span>Checking the next free time...</span></p>
+        <label>Service<select id="qbSvc"></select></label>
+        <label>Barber<select id="qbBarber"></select></label>
+        <label>Day<select id="qbDay"></select></label>
+        <button class="btn block" type="submit">See free times <svg class="i"><use href="#i-arrow"/></svg></button>
+      </form>
+    </div>
+  </section>
+
+  <div class="stripe" aria-hidden="true"></div>
+
+  <!-- TICKER -->
+  <div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
+
+  <!-- MENU BOARD -->
+  <section id="menu-board">
+    <div class="wrap">
+      <div class="sec-head center reveal"><span class="eyebrow">The menu</span><h2>Clean cuts, <span>honest prices</span></h2><p>Tap any cut to book it. Every price shows how long it takes.</p></div>
+      <div class="board reveal">
+        <div class="board-top"><svg class="i"><use href="#i-scissors"/></svg><b>Price list</b><svg class="i flip"><use href="#i-scissors"/></svg></div>
+        <div class="board-rows" id="serviceList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section class="band">
+    <div class="wrap split">
+      <div class="photo-stack reveal">
+        <div class="frame"><img id="aboutPhoto" alt="Inside Modern Cutz Barber"></div>
+        <img class="badge-logo" id="aboutLogo" alt="">
+        <div class="pole" aria-hidden="true"></div>
+      </div>
+      <div class="reveal">
+        <span class="eyebrow">Our story</span>
+        <h2 class="h2">A local shop, <span>going digital</span></h2>
+        <p class="muted para">Booking used to mean writing your name, date and time in a book where everyone could see it. At Modern Cutz you now pick a time on your phone, and your details stay private.</p>
+        <p class="muted para">We are also here for the community. Every booking helps the shop grow, so we can do more:</p>
+        <ul class="checks">
+          <li><svg class="i"><use href="#i-check"/></svg><span><b>Jobs</b> for people who don't have work.</span></li>
+          <li><svg class="i"><use href="#i-check"/></svg><span><b>Skills</b> by training young boys to cut hair.</span></li>
+          <li><svg class="i"><use href="#i-check"/></svg><span><b>Safety</b> for young men, away from gang violence.</span></li>
+        </ul>
+        <a href="Bookings.html" class="btn">Book your cut <svg class="i"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head center reveal"><span class="eyebrow">Why Modern Cutz</span><h2>Built around <span>your time</span></h2></div>
+      <div class="grid features reveal">
+        <div class="feat"><span class="ic"><svg class="i"><use href="#i-phone"/></svg></span><h3>Book from your phone</h3><p>Pick a time from anywhere, day or night.</p></div>
+        <div class="feat"><span class="ic"><svg class="i"><use href="#i-lock"/></svg></span><h3>Your info stays private</h3><p>No more writing your name where everyone can see.</p></div>
+        <div class="feat"><span class="ic"><svg class="i"><use href="#i-mail"/></svg></span><h3>Email confirmation</h3><p>Get your booking details and code in your inbox.</p></div>
+        <div class="feat"><span class="ic"><svg class="i"><use href="#i-repeat"/></svg></span><h3>Move or cancel</h3><p>Plans changed? Use your code, no login needed.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEPS -->
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-head center reveal"><span class="eyebrow">How it works</span><h2>Three steps. <span>That's it.</span></h2></div>
+      <div class="grid steps reveal">
+        <div class="step"><h3>Choose</h3><p>Pick your cut and your barber, or select "any available".</p></div>
+        <div class="step"><h3>Pick a time</h3><p>You only see times that are really free for your cut.</p></div>
+        <div class="step"><h3>Get your code</h3><p>We confirm by email. Keep your code to move or cancel.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STYLE FINDER -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="eyebrow">Style finder</span><h2>Not sure <span>what to ask for?</span></h2><p>Tap a style to see what it is and how much upkeep it needs.</p></div>
+      <div class="chips reveal" id="styleChips"></div>
+      <div class="style-panel reveal" id="stylePanel"></div>
+    </div>
+  </section>
+
+  <!-- BARBERS -->
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-head center reveal"><span class="eyebrow">The team</span><h2>Meet your <span>barbers</span></h2></div>
+      <div class="grid barbers reveal" id="barberList"></div>
+    </div>
+  </section>
+
+  <!-- GALLERY + VIDEO -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head center reveal"><span class="eyebrow">Gallery</span><h2>Fresh <span>cuts</span></h2><p>Tap a photo to see it bigger.</p></div>
+      <div class="grid gallery reveal" id="gallery"></div>
+      <div class="video-box reveal"><video id="shopVideo" controls playsinline preload="metadata"></video><p class="muted cap">Straight from the chair</p></div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-head center reveal"><span class="eyebrow">Reviews</span><h2>What clients <span>say</span></h2></div>
+      <div class="grid reviews reveal" id="reviewList"></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head center reveal"><span class="eyebrow">FAQ</span><h2>Quick <span>answers</span></h2></div>
+      <div class="faq reveal">
+        <details><summary>Do I need an account to book?</summary><p>No. Enter your name, cell number and email, and you get a booking code. That's all.</p></details>
+        <details><summary>How do I move or cancel my booking?</summary><p>Open the Bookings page, scroll to "Move or cancel", and enter your code and cell number.</p></details>
+        <details><summary>Can I choose my barber?</summary><p>Yes. Pick a barber, or choose "any available" and we'll give you the first free one.</p></details>
+        <details><summary>How do I know a time is free?</summary><p>We only show times that are free for the length of the cut you chose.</p></details>
+        <details><summary>I need help with my booking</summary><p>Call or WhatsApp us and we'll sort it out.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOURS + CONTACT -->
+  <section id="visit" class="band">
+    <div class="wrap">
+      <div class="sec-head center reveal"><span class="eyebrow">Visit us</span><h2>Hours &amp; <span>location</span></h2></div>
+      <div class="grid two reveal">
+        <div class="box"><h3><svg class="i"><use href="#i-clock"/></svg> Opening hours</h3><ul class="hours" id="hours"></ul></div>
+        <div class="box">
+          <h3><svg class="i"><use href="#i-pin"/></svg> Find us</h3>
+          <p class="muted" id="address"></p>
+          <div id="map"></div>
+          <div class="contact-list">
+            <a id="callBtn" class="btn block"><svg class="i"><use href="#i-call"/></svg><span></span></a>
+            <a id="waBtn" class="btn ghost block"><svg class="i"><use href="#i-chat"/></svg> WhatsApp us</a>
+            <div class="socials" id="socials"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section style="padding-top:20px">
+    <div class="wrap"><div class="cta reveal"><h2>Your next cut is a minute away</h2><p>Pick your time before someone else does.</p><a href="Bookings.html" class="btn">Book a Cut <svg class="i"><use href="#i-arrow"/></svg></a></div></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="index.html" class="brand"><img src="FB_IMG_1690790259350.jpg" alt=""><span>Modern Cutz Barber</span></a>
+    <nav class="flinks"><a href="index.html">Home</a><a href="About Us.html">About Us</a><a href="Contact Us.html">Contact Us</a><a href="Products.html">Products</a><a href="Bookings.html">Bookings</a><a href="barber.html">Barber login</a></nav>
+    <p class="copy">© <span id="yr"></span> Modern Cutz Barber · Built by Umuzi Explorers</p>
+  </div>
+</footer>
+
+<div class="mbar"><a href="Bookings.html" class="btn">Book a Cut</a><a id="mWa" class="btn ghost wa" aria-label="WhatsApp"><svg class="i"><use href="#i-chat"/></svg></a></div>
+<a id="waFloat" class="wafloat" aria-label="WhatsApp"><svg class="i"><use href="#i-chat"/></svg></a>
+<div class="lightbox" id="lightbox"><button aria-label="Close">✕</button><img alt="Modern Cutz photo"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script src="home.js"></script>
+</body>
+</html>

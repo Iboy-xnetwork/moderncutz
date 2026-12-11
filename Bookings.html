@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0a0a">
+  <title>Book a Cut | Modern Cutz Barber</title>
+  <link rel="icon" href="FB_IMG_1690790259350.jpg">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">Bookings</span>
+      <h1>Book your <span>cut</span></h1>
+      <p>No account needed. You get a booking code to change or delete your booking.</p>
+    </div>
+  </section>
+
+  <main class="narrow" style="padding-bottom:30px">
+    <p id="demoNote" class="notice hidden">Your booking is saved in this browser. To tell the barber, use the WhatsApp or email button after you book.</p>
+
+    <!-- booking confirmation ticket -->
+    <section id="ticket" class="ticket hidden">
+      <div class="t-top">
+        <div class="t-check" id="tIcon">✓</div>
+        <h2 id="tTitle">You're booked!</h2>
+        <p class="muted" id="tSub"></p>
+        <div class="t-code" id="tCode"></div>
+        <button id="tCopy" type="button" class="t-copy">Copy code</button>
+      </div>
+      <div class="t-rows" id="tRows"></div>
+      <div class="t-send">
+        <h3>Send it to the barber</h3>
+        <p class="muted" style="font-size:.9rem">Tap WhatsApp so the barber sees your booking straight away.</p>
+        <ul class="t-status" id="tStatus"></ul>
+      </div>
+      <div class="t-actions" id="tActions"></div>
+    </section>
+
+    <div id="flow" class="flow">
+      <section class="card stepcard">
+        <h2 class="step-h" id="hSvc">Choose a service</h2>
+        <div id="svc" class="opts two"></div>
+      </section>
+      <section class="card stepcard" id="stepBarber">
+        <h2 class="step-h" id="hBar">Choose a barber</h2>
+        <div id="barbers" class="opts two"></div>
+      </section>
+      <section class="card stepcard" id="stepWhen">
+        <h2 class="step-h" id="hWhen">Pick a day and time</h2>
+        <div id="dates" class="dates"></div>
+        <div id="times" class="times"></div>
+        <p id="timesMsg" class="muted" style="margin-top:12px;font-size:.9rem">Choose a service first, then a day.</p>
+      </section>
+      <section class="card stepcard" id="stepYou">
+        <h2 class="step-h" id="hYou">Your details</h2>
+        <form id="form" class="form" novalidate>
+          <div id="fields" class="form">
+            <input class="field" id="name" placeholder="Your name" autocomplete="name" maxlength="60">
+            <input class="field" id="phone" type="tel" placeholder="Cell number (e.g. 079 717 8456)" autocomplete="tel" inputmode="tel">
+            <input class="field" id="email" type="email" placeholder="Email (for your copy)" autocomplete="email">
+            <textarea class="field" id="notes" rows="2" maxlength="200" placeholder="Notes (optional), e.g. the style you want"></textarea>
+          </div>
+          <div id="summary" class="summary hidden"></div>
+          <p id="msg" class="err hidden"></p>
+          <button id="submit" class="btn block" type="submit" disabled>Confirm booking</button>
+          <button id="keepOld" type="button" class="btn ghost block hidden">Keep my old booking</button>
+        </form>
+      </section>
+    </div>
+
+    <!-- my bookings on this device -->
+    <section id="mine" class="card hidden" style="margin-top:30px">
+      <h2 style="font:700 1.3rem var(--serif)">My bookings <span class="orange">on this device</span></h2>
+      <div id="mineList"></div>
+    </section>
+
+    <!-- find by code -->
+    <section id="manage" class="card" style="margin-top:30px">
+      <h2 style="font:700 1.3rem var(--serif)">Have a code? <span class="orange">Change or delete</span></h2>
+      <p class="muted" style="font-size:.9rem;margin:6px 0 14px">Type your booking code and cell number. No barber approval needed.</p>
+      <form id="findForm" class="form">
+        <input class="field" id="fCode" placeholder="Booking code" maxlength="6" autocapitalize="characters" style="text-transform:uppercase;letter-spacing:.2em">
+        <input class="field" id="fPhone" type="tel" placeholder="Your cell number">
+        <button class="btn block" type="submit">Find my booking</button>
+      </form>
+      <p id="fMsg" class="err hidden" style="margin-top:10px"></p>
+      <div id="found" class="hidden" style="margin-top:16px">
+        <div class="ticket" style="margin:0;box-shadow:none">
+          <div class="t-rows" id="foundInfo" style="border-top:0"></div>
+          <div class="t-actions" id="foundBtns">
+            <button id="reschedBtn" type="button" class="btn">Change day or time</button>
+            <button id="cancelBtn" type="button" class="btn danger">Delete this booking</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+  <script src="booking.js"></script>
+</body>
+</html>

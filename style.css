@@ -1,0 +1,21 @@
+body { background: #0b0b0b; color: #f4efe9; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.text-muted { color: #b5aca2; }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.glow { box-shadow: 0 0 40px rgba(255,138,31,.18); }
+.glow-logo { box-shadow: 0 0 35px rgba(255,138,31,.55); }
+.hero-bg {
+  background:
+    radial-gradient(circle at 50% 20%, rgba(255,138,31,.3), transparent 60%),
+    linear-gradient(rgba(11,11,11,.55), #0b0b0b),
+    url("FB_IMG_1690790243391.jpg") center / cover no-repeat;
+}
+.opt { border: 1.5px solid #2a2622; background: #151311; border-radius: 14px; padding: 12px 14px; text-align: left; transition: .15s; }
+.opt:hover { border-color: #ff8a1f; }
+.opt.sel { border-color: #ff8a1f; background: rgba(255,138,31,.12); }
+.opt:disabled { opacity: .4; }
+.field { width: 100%; background: #0b0b0b; border: 1.5px solid #2a2622; border-radius: 12px; padding: 12px 14px; color: #f4efe9; font-size: 16px; }
+.field:focus { outline: none; border-color: #ff8a1f; }
+.btn { display: block; width: 100%; text-align: center; border-radius: 999px; padding: 14px 24px; font-weight: 700; background: #ff8a1f; color: #0b0b0b; border: 2px solid #ff8a1f; box-shadow: 0 6px 24px rgba(255,138,31,.3); }
+.btn:disabled { opacity: .45; box-shadow: none; }
+.btn.ghost { background: transparent; color: #f4efe9; box-shadow: none; }
